@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沈朕娜 - 前端开发工程师 | 个人简历</title>
+  <meta name="description" content="沈朕娜，前端开发工程师，2年+大型国企驻场开发经验，精通HTML5/CSS3/JavaScript/Vue.js/React/低代码平台/MySQL。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Noto Sans SC', 'system-ui', 'sans-serif'] },
+          colors: {
+            primary: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+            dark: { 700: '#334155', 800: '#1e293b', 900: '#0f172a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+    .gradient-text { background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 40px -10px rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.3); }
+    .timeline-dot { box-shadow: 0 0 0 4px #0f172a; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .print-bg { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; }
+      .print-text-dark { color: #1e293b !important; }
+      .print-text-muted { color: #64748b !important; }
+      .print-primary { color: #b45309 !important; }
+      a { text-decoration: none !important; color: inherit !important; }
+    }
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 min-h-screen">
+
+  <!-- 顶部导航 -->
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-700/50 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-900 font-bold text-lg shadow-lg"></div>
+        <div>
+          <div class="font-bold text-slate-100 text-sm sm:text-base">沈朕娜</div>
+          <div class="text-xs text-slate-400">前端开发工程师</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="toggleModal()" class="px-3 sm:px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs sm:text-sm font-medium transition-all border border-slate-600">
+           联系我
+        </button>
+        <button onclick="window.print()" class="px-3 sm:px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-lg text-xs sm:text-sm font-bold transition-all shadow-lg shadow-amber-500/20">
+          ️ 打印
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 联系弹窗 -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm no-print" onclick="if(event.target===this)toggleModal()">
+    <div class="bg-slate-800 border border-slate-600 rounded-2xl p-6 sm:p-8 max-w-sm w-full mx-4 shadow-2xl transform transition-all scale-100">
+      <h3 class="text-xl font-bold mb-6 text-center">联系方式</h3>
+      <div class="space-y-3">
+        <a href="tel:15758823582" class="flex items-center gap-3 p-3 bg-slate-700/50 rounded-xl hover:bg-slate-700 transition-all group">
+          <span class="text-2xl"></span>
+          <div>
+            <div class="text-xs text-slate-400">电话</div>
+            <div class="font-mono text-amber-400 font-bold group-hover:underline">15758823582</div>
+          </div>
+        </a>
+        <a href="mailto:1814635572@qq.com" class="flex items-center gap-3 p-3 bg-slate-700/50 rounded-xl hover:bg-slate-700 transition-all group">
+          <span class="text-2xl">✉️</span>
+          <div>
+            <div class="text-xs text-slate-400">邮箱</div>
+            <div class="font-mono text-amber-400 font-bold group-hover:underline">1814635572@qq.com</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-3 p-3 bg-slate-700/50 rounded-xl">
+          <span class="text-2xl"></span>
+          <div>
+            <div class="text-xs text-slate-400">出生日期</div>
+            <div class="font-mono text-amber-400 font-bold">1996.07.27</div>
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleModal()" class="mt-5 w-full py-3 bg-slate-600 hover:bg-slate-500 rounded-xl font-medium transition-all">关闭</button>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 头部信息 -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-800 to-slate-700 border border-slate-600/50 p-6 sm:p-8 mb-8 shadow-2xl fade-in">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+      <div class="relative flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-900 text-3xl sm:text-4xl font-bold shadow-xl shrink-0">
+        </div>
+        <div class="flex-1 text-center sm:text-left">
+          <h1 class="text-3xl sm:text-4xl font-bold mb-1 gradient-text">沈朕娜</h1>
+          <p class="text-lg sm:text-xl text-amber-400 font-medium mb-4">前端开发工程师</p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs sm:text-sm">
+            <span class="px-3 py-1.5 bg-slate-700/60 rounded-full border border-slate-600/50"> 15758823582</span>
+            <span class="px-3 py-1.5 bg-slate-700/60 rounded-full border border-slate-600/50">✉️ 1814635572@qq.com</span>
+            <span class="px-3 py-1.5 bg-slate-700/60 rounded-full border border-slate-600/50"> 1996.07.27</span>
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-row sm:flex-col gap-2">
+          <div class="px-4 py-2 bg-amber-500/10 border border-amber-500/30 rounded-xl text-center">
+            <div class="text-xl sm:text-2xl font-bold text-amber-400">2年+</div>
+            <div class="text-xs text-slate-400">驻场开发经验</div>
+          </div>
+          <div class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-center">
+            <div class="text-xl sm:text-2xl font-bold text-emerald-400">中级</div>
+            <div class="text-xs text-slate-400">软件设计师</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专业技能 -->
+    <section class="mb-8 fade-in delay-1">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5 flex items-center gap-3">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-base sm:text-lg"></span>
+        专业技能
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card-hover p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl"></span>
+            <h3 class="font-bold text-base sm:text-lg">前端开发</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">熟练掌握 HTML5、CSS3、JavaScript 核心技术，熟悉 Vue.js、React 主流框架；可独立完成响应式页面开发、跨终端兼容、前端性能优化与功能迭代，具备接口联调实战经验。</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">HTML5</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">CSS3</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">JavaScript</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">Vue.js</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">React</span>
+          </div>
+        </div>
+        <div class="card-hover p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">🧩</span>
+            <h3 class="font-bold text-base sm:text-lg">低代码开发</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">精通低代码平台可视化搭建全流程，擅长通用组件封装复用、业务逻辑可视化配置；拥有大型国企驻场低代码项目落地完整经验。</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">可视化搭建</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">组件封装</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">业务逻辑配置</span>
+          </div>
+        </div>
+        <div class="card-hover p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">️</span>
+            <h3 class="font-bold text-base sm:text-lg">数据库技术</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">熟悉 MySQL，可独立完成数据表结构设计、SQL 编写与慢查询优化、数据归档备份、业务数据问题排查，适配前端数据需求。</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">MySQL</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">SQL优化</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">数据运维</span>
+          </div>
+        </div>
+        <div class="card-hover p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">🤝</span>
+            <h3 class="font-bold text-base sm:text-lg">综合能力</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">持有软件设计师（中级）证书，熟悉完整软件工程流程；擅长需求拆解、跨部门协作、驻场项目运维；持有 C1 机动车驾驶证。</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">软件设计师</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">需求拆解</span>
+            <span class="px-2 py-1 bg-slate-700/50 rounded-md text-xs text-amber-300 border border-slate-600/30">团队协作</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section class="mb-8 fade-in delay-2">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5 flex items-center gap-3">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-base sm:text-lg"></span>
+        工作经历
+      </h2>
+      <div class="space-y-6">
+        <!-- 云南电网 -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-amber-500/30">
+          <div class="absolute left-[-9px] top-1 w-4 h-4 rounded-full bg-amber-500 timeline-dot"></div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-800/60 border border-slate-700/50 card-hover">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold">云南电网有限责任公司</h3>
+                <p class="text-amber-400 font-medium text-sm sm:text-base">驻场开发工程师</p>
+              </div>
+              <span class="px-3 sm:px-4 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-full text-xs sm:text-sm text-amber-400 font-medium self-start">2024.04 - 至今</span>
+            </div>
+            <ul class="space-y-3 text-slate-300 text-sm leading-relaxed">
+              <li class="flex gap-3">
+                <span class="text-amber-400 mt-1 shrink-0">▸</span>
+                <span>负责电网内部业务系统驻场前端开发落地，基于低代码平台搭建可视化页面、封装通用组件，覆盖营销、设备运维、行政办公多场景；累计交付业务页面 <strong class="text-amber-400">30+</strong> 个，业务线上化率提升 <strong class="text-amber-400">40%</strong>，大幅缩减线下办公成本。</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-amber-400 mt-1 shrink-0">▸</span>
+                <span>使用 HTML/CSS/JS 开发响应式 Web 页面，配合后端完成接口联调、多终端兼容与性能优化，保障系统全终端稳定运行。</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-amber-400 mt-1 shrink-0">▸</span>
+                <span>参与数据库设计与日常运维，负责 MySQL 建表、SQL 优化、数据同步归档；优化慢查询 <strong class="text-amber-400">10+</strong> 条，页面数据响应时长缩短 <strong class="text-amber-400">60%</strong>。</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-amber-400 mt-1 shrink-0">▸</span>
+                <span>全程负责系统需求对接与全生命周期运维，对接业务部门梳理需求、输出技术方案、上线验收；需求迭代 <strong class="text-amber-400">20+</strong> 次，线上故障响应控制在 <strong class="text-amber-400">2小时</strong> 内，保障系统全年稳定。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- 私立学校 -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-600/30">
+          <div class="absolute left-[-9px] top-1 w-4 h-4 rounded-full bg-slate-500 timeline-dot"></div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-800/40 border border-slate-700/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold">私立学校</h3>
+                <p class="text-slate-400 font-medium text-sm sm:text-base">高中数学教师</p>
+              </div>
+              <span class="px-3 sm:px-4 py-1.5 bg-slate-700/50 border border-slate-600/30 rounded-full text-xs sm:text-sm text-slate-400 font-medium self-start">2020.05 - 2024.04</span>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">担任高中数学教师，培养严谨逻辑思维、需求沟通与表达能力，养成细致负责、抗压高效的工作习惯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section class="mb-8 fade-in delay-3">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5 flex items-center gap-3">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-base sm:text-lg"></span>
+        教育背景
+      </h2>
+      <div class="p-5 sm:p-6 rounded-2xl bg-slate-800/60 border border-slate-700/50 card-hover">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold">首都师范大学</h3>
+            <p class="text-amber-400 font-medium text-sm sm:text-base">计算机科学与技术 · 本科</p>
+          </div>
+          <span class="px-3 sm:px-4 py-1.5 bg-slate-700/50 border border-slate-600/30 rounded-full text-xs sm:text-sm text-slate-400 font-medium self-start">2015.09 - 2019.06</span>
+        </div>
+        <div class="text-sm text-slate-400 leading-relaxed">
+          <span class="text-slate-500 font-medium">主修课程：</span>
+          C程序设计、数据结构、Java开发、计算机组成原理、计算机网络、数据库原理、操作系统、Web前端开发、软件工程、信息系统项目管理
+        </div>
+      </div>
+    </section>
+
+    <!-- 证书资质 -->
+    <section class="mb-8 fade-in delay-3">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5 flex items-center gap-3">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-base sm:text-lg"></span>
+        证书资质
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50 card-hover">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0"></div>
+          <div>
+            <div class="font-bold text-slate-100 text-sm sm:text-base">软件设计师（中级）</div>
+            <div class="text-xs sm:text-sm text-slate-400">计算机技术与软件专业技术资格</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-800/60 border border-slate-700/50 card-hover">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-2xl shrink-0"></div>
+          <div>
+            <div class="font-bold text-slate-100 text-sm sm:text-base">C1 机动车驾驶证</div>
+            <div class="text-xs sm:text-sm text-slate-400">小型汽车驾驶资格</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自我评价 -->
+    <section class="mb-8 fade-in delay-4">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5 flex items-center gap-3">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-base sm:text-lg">✨</span>
+        自我评价
+      </h2>
+      <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-700/40 border border-slate-600/50">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-800/50">
+            <span class="text-amber-400 text-lg shrink-0">①</span>
+            <p class="text-slate-300 text-sm leading-relaxed">计算机专业科班出身，持有中级软件设计师证书，2年大型国企驻场前端开发经验；精通前端原生、主流框架、低代码平台、MySQL 运维，可独立承接前端项目从需求调研到上线运维全流程工作。</p>
+          </div>
+          <div class="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-800/50">
+            <span class="text-amber-400 text-lg shrink-0">②</span>
+            <p class="text-slate-300 text-sm leading-relaxed">持续深耕前端工程化、性能优化技术，学习能力强，能快速理解复杂业务并输出适配的技术落地方案。</p>
+          </div>
+          <div class="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-800/50">
+            <span class="text-amber-400 text-lg shrink-0">③</span>
+            <p class="text-slate-300 text-sm leading-relaxed">擅长跨部门沟通协调，驻场期间长期对接业务与技术团队，具备线上故障快速排查、应急处理能力，抗压性强。</p>
+          </div>
+          <div class="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-800/50">
+            <span class="text-amber-400 text-lg shrink-0">④</span>
+            <p class="text-slate-300 text-sm leading-relaxed">对前端开发具备长期职业规划，愿意持续深耕技术，为业务提供稳定高效的前端解决方案。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部 CTA -->
+    <section class="text-center py-8 sm:py-10 fade-in delay-4 no-print">
+      <div class="inline-flex flex-col items-center gap-4 p-6 sm:p-8 rounded-3xl bg-slate-800/40 border border-slate-700/30">
+        <p class="text-slate-400 text-base sm:text-lg">期待与您共事，共创价值</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="toggleModal()" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl font-bold transition-all shadow-lg shadow-amber-500/20">
+            立即联系我
+          </button>
+          <button onclick="window.print()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-medium transition-all border border-slate-600">
+            打印简历
+          </button>
+        </div>
+      </div>
+      <p class="mt-6 text-xs text-slate-600">© 沈朕娜 个人简历 · 前端开发工程师</p>
+    </section>
+
+    <!-- 打印版页脚 -->
+    <div class="hidden print:block text-center py-6 text-xs text-slate-500 border-t border-slate-200 mt-8">
+      沈朕娜 · 前端开发工程师 · 15758823582 · 1814635572@qq.com
+    </div>
+  </main>
+
+  <script>
+    function toggleModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.toggle('hidden');
+      document.body.style.overflow = modal.classList.contains('hidden') ? '' : 'hidden';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('contact-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
